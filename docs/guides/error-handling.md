@@ -105,11 +105,6 @@ protected override async IAsyncEnumerable<OutputRecord> TransformWorkerAsync
             continue;
         }
 
-        if (CurrentItemCount >= MaximumItemCount)
-        {
-            break;
-        }
-
         OutputRecord? output;
         try
         {
@@ -124,6 +119,12 @@ protected override async IAsyncEnumerable<OutputRecord> TransformWorkerAsync
 
         IncrementCurrentItemCount();
         yield return output;
+
+        // Stop as soon as the limit is reached, so the item after it is never pulled
+        if (CurrentItemCount >= MaximumItemCount)
+        {
+            break;
+        }
     }
 }
 ```

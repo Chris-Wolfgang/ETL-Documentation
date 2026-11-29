@@ -85,11 +85,6 @@ public class PersonToContactTransformer
                 continue;
             }
 
-            if (CurrentItemCount >= MaximumItemCount)
-            {
-                break;
-            }
-
             var contact = new DestinationContact
             {
                 FullName = $"{person.first_name} {person.last_name}",
@@ -98,6 +93,12 @@ public class PersonToContactTransformer
 
             IncrementCurrentItemCount();
             yield return contact;
+
+            // Stop as soon as the limit is reached, so the item after it is never pulled
+            if (CurrentItemCount >= MaximumItemCount)
+            {
+                break;
+            }
         }
     }
 
@@ -406,11 +407,6 @@ public class EmployeeTransformer
                 continue;
             }
 
-            if (CurrentItemCount >= MaximumItemCount)
-            {
-                break;
-            }
-
             var deptKey = emp.Department ?? string.Empty;
             var deptCode = DeptMap.TryGetValue(deptKey, out var code) ? code : "UNKN";
 
@@ -424,6 +420,12 @@ public class EmployeeTransformer
 
             IncrementCurrentItemCount();
             yield return output;
+
+            // Stop as soon as the limit is reached, so the item after it is never pulled
+            if (CurrentItemCount >= MaximumItemCount)
+            {
+                break;
+            }
         }
     }
 
