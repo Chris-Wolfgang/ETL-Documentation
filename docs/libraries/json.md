@@ -44,7 +44,18 @@ var extractor = new JsonLineExtractor<Person>(inputStream, logger);
 using var outputStream = File.Create("output.json");
 var loader = new JsonSingleStreamLoader<Person>(outputStream, logger);
 
-await loader.LoadAsync(extractor.ExtractAsync(cancellationToken), cancellationToken);
+// No reshaping, so pass the items through unchanged (Wolfgang.Etl.Transformers)
+var transformer = new PassThroughTransformer<Person>();
+
+await loader.LoadAsync
+(
+    transformer.TransformAsync
+    (
+        extractor.ExtractAsync(cancellationToken),
+        cancellationToken
+    ),
+    cancellationToken
+);
 ```
 
 ## More detail
