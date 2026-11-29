@@ -69,18 +69,28 @@ var items = plainExtractor
 The entire framework is designed for streaming. Materializing the async enumerable into a `List<T>` or array defeats the constant-memory model:
 
 ```csharp
+var transformer = new PassThroughTransformer<MyRecord>();
+
 // Bad: loads entire dataset into memory
 var allRecords = new List<MyRecord>();
 await foreach (var record in extractor.ExtractAsync(cancellationToken))
 {
     allRecords.Add(record);
 }
-await loader.LoadAsync(allRecords.ToAsyncEnumerable(), cancellationToken);
-
-// Good: stream directly
 await loader.LoadAsync
 (
-    extractor.ExtractAsync(cancellationToken),
+    transformer.TransformAsync(allRecords.ToAsyncEnumerable(), cancellationToken),
+    cancellationToken
+);
+
+// Good: stream from the extractor through the transformer into the loader
+await loader.LoadAsync
+(
+    transformer.TransformAsync
+    (
+        extractor.ExtractAsync(cancellationToken),
+        cancellationToken
+    ),
     cancellationToken
 );
 ```
@@ -122,7 +132,11 @@ Progress reporting fires on a background thread at `ReportingInterval` milliseco
 // High-throughput batch: no progress reporting
 await loader.LoadAsync
 (
-    extractor.ExtractAsync(cancellationToken),
+    transformer.TransformAsync
+    (
+        extractor.ExtractAsync(cancellationToken),
+        cancellationToken
+    ),
     cancellationToken
 );
 
@@ -153,7 +167,11 @@ var sw = Stopwatch.StartNew();
 
 await loader.LoadAsync
 (
-    extractor.ExtractAsync(cancellationToken),
+    transformer.TransformAsync
+    (
+        extractor.ExtractAsync(cancellationToken),
+        cancellationToken
+    ),
     cancellationToken
 );
 

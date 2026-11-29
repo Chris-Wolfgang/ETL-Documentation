@@ -47,7 +47,11 @@ var loadProgress = new Progress<FixedWidthReport>(report =>
 
 await loader.LoadAsync
 (
-    extractor.ExtractAsync(cancellationToken),
+    transformer.TransformAsync
+    (
+        extractor.ExtractAsync(cancellationToken),
+        cancellationToken
+    ),
     loadProgress,
     cancellationToken
 );
