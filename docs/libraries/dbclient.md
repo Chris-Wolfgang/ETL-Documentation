@@ -14,7 +14,7 @@ ADO.NET database extractor and loader.
 
 Streams records from any ADO.NET-compatible database, and writes records back inside a transaction — one command per record by default, or batched: `BatchSize` buffers up to N records per Dapper `ExecuteAsync` call, which reuses the command setup but still executes once per record, while `InsertBatchSize` generates one multi-row `INSERT … VALUES` statement. Works with SQL Server, PostgreSQL, SQLite, MySQL, Oracle — anything with a `DbConnection` provider.
 
-Records can be bound via hand-written SQL, parameterized SQL, or auto-generated SELECT/INSERT from `[Table]` and `[Column]` attributes on your record type. Connection and transaction ownership are separate choices. **Connection:** by default you pass an open `DbConnection` and the library never opens or closes it; alternatively, construct the extractor or loader from a `DbProviderFactory` and a connection string, or set `ManageConnection`, and it opens and closes the connection itself. **Transaction:** pass a `DbTransaction` to the loader and it never commits or rolls back; without one, the loader begins its own transaction, commits on success and rolls back on failure. For a loader-owned transaction with `BatchSize` = 1, `BatchCommitSize` commits every N rows instead — a later failure then rolls back only the current chunk, not the chunks already committed.
+Records can be bound via hand-written SQL, parameterized SQL, or auto-generated SELECT/INSERT from `[Table]` and `[Column]` attributes on your record type. Connection and transaction ownership are separate choices. **Connection:** by default you pass an open `DbConnection` and the library never opens or closes it; alternatively, construct the extractor or loader from a `DbProviderFactory` and a connection string (the overloads that also take `DbExtractorOptions` / `DbLoaderOptions`), or set `ManageConnection`, and it opens and closes the connection itself. **Transaction:** pass a `DbTransaction` to the loader and it never commits or rolls back; without one, the loader begins its own transaction, commits on success and rolls back on failure. For a loader-owned transaction with `BatchSize` = 1, `BatchCommitSize` commits every N rows instead — a later failure then rolls back only the current chunk, not the chunks already committed.
 
 ## When to use it
 
@@ -38,7 +38,8 @@ var extractor = new DbExtractor<CustomerRecord>
 (
     connection,
     "SELECT id, first_name, last_name FROM customers WHERE active = @active",
-    new Dictionary<string, object> { ["active"] = true }
+    new Dictionary<string, object> { ["active"] = true },
+    new DbExtractorOptions()
 );
 
 await foreach (var customer in extractor.ExtractAsync(cancellationToken))

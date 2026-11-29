@@ -320,6 +320,7 @@ var extractor = new DbExtractor<SourcePerson>
 (
     connection,
     "SELECT first_name, last_name, date_of_birth FROM persons",
+    new DbExtractorOptions(),
     logger: logger
 );
 ```
@@ -338,6 +339,7 @@ var loader = new DbLoader<DestinationContact>
 (
     connection,
     WriteMode.Insert,
+    new DbLoaderOptions(),
     logger: logger
 );
 ```
