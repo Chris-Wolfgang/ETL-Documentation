@@ -98,12 +98,7 @@ public record Report
 
 (Signatures only.) A stage fills the timing values by calling the four-argument constructor from `CreateProgressReport()` with the base class's protected `StartedAt` and `Elapsed`; the convenience bases `ExtractorBase<TSource>`, `TransformerBase<TSource, TDestination>` and `LoaderBase<TDestination>` already do this.
 
-Each library defines its own `Report` subclass with properties relevant to that format — line numbers for FixedWidth, command text and elapsed time for DbClient, skipped-item counts for JSON and XML, and so on. See the catalog entry for each library for the specific properties:
-
-- [Wolfgang.Etl.FixedWidth](../libraries/fixedwidth.md)
-- [Wolfgang.Etl.DbClient](../libraries/dbclient.md)
-- [Wolfgang.Etl.Json](../libraries/json.md)
-- [Wolfgang.Etl.Xml](../libraries/xml.md)
+Each library defines its own `Report` subclass with properties relevant to that format — line numbers for FixedWidth, command text and elapsed time for DbClient, skipped-item counts for JSON and XML, and so on. The [Report and TProgress](../architecture.md#report-and-tprogress) table on the Architecture page lists each library's report type and its extra properties.
 
 
 ## Monitoring all pipeline stages
