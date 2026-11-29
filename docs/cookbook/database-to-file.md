@@ -67,7 +67,8 @@ public static async Task ExportCustomersAsync
     var extractor = new DbExtractor<Customer>
     (
         connection,
-        "SELECT Id, FirstName, LastName, Email, CreatedAt FROM dbo.Customers WHERE IsActive = 1"
+        "SELECT Id, FirstName, LastName, Email, CreatedAt FROM dbo.Customers WHERE IsActive = 1",
+        new DbExtractorOptions()
     );
 
     // Transform: flatten and format for the export
@@ -101,7 +102,7 @@ Rows stream from the data reader through the transformer into the file one at a 
 
 - **JSON instead of CSV.** Replace the loader with `JsonSingleStreamLoader<CustomerExport>` (one JSON array) or `JsonLineLoader<CustomerExport>` (one object per line) from `Wolfgang.Etl.Json`; both take a `Stream` rather than a `StreamWriter`. [Your First ETL](../getting-started/your-first-etl.md) shows the JSON version end to end.
 - **No reshaping needed.** If the file should have exactly the extractor's columns, use [`PassThroughTransformer<Customer>`](https://chris-wolfgang.github.io/ETL-Transformers/api/Wolfgang.Etl.Transformers.PassThroughTransformer-1.html) (also in `Wolfgang.Etl.Transformers`) and load `Customer` directly.
-- **Query parameters.** Use the `DbExtractor<T>` constructor that takes an `IDictionary<string, object>` of parameters rather than concatenating values into the SQL text.
+- **Query parameters.** Use the `DbExtractor<T>` constructor that takes an `IDictionary<string, object>` of parameters and a `DbExtractorOptions` rather than concatenating values into the SQL text.
 - **A compressed export.** Wrap the output file stream in a `GZipStream` and give the `StreamWriter` that stream; see [Reading and Writing Compressed Files and Streams](../guides/compressed-streams.md).
 
 
