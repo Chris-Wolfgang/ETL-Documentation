@@ -27,7 +27,8 @@ Add a cookbook recipe for loading a gzip-compressed JSON Lines file into SQL Ser
   | `feature` | A new page, guide or recipe | Added |
   | `fix` | A correction (wrong signature, stale version, broken link) | Fixed |
   | `docs` | Other reader-visible content changes | Documentation |
-  | `internal` | Build, CI, tooling or dependency changes with no visible effect | Internal |
+  | `internal` | Build, CI or tooling changes with no visible effect | Internal |
+  | `dependencies` | Dependency bumps (`scripts/changelog.ps1 dependabot` writes these for Dependabot PRs) | Dependencies |
 
 - **The rest** is a one-sentence, reader-facing description.
 
