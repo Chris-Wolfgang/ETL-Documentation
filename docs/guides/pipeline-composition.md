@@ -85,11 +85,6 @@ public class PersonToContactTransformer
                 continue;
             }
 
-            if (CurrentItemCount >= MaximumItemCount)
-            {
-                break;
-            }
-
             var contact = new DestinationContact
             {
                 FullName = $"{person.first_name} {person.last_name}",
@@ -98,6 +93,12 @@ public class PersonToContactTransformer
 
             IncrementCurrentItemCount();
             yield return contact;
+
+            // Stop as soon as the limit is reached, so the item after it is never pulled
+            if (CurrentItemCount >= MaximumItemCount)
+            {
+                break;
+            }
         }
     }
 
@@ -320,6 +321,7 @@ var extractor = new DbExtractor<SourcePerson>
 (
     connection,
     "SELECT first_name, last_name, date_of_birth FROM persons",
+    new DbExtractorOptions(),
     logger: logger
 );
 ```
@@ -333,11 +335,14 @@ var loader = new JsonLineLoader<DestinationContact>(stream, logger);
 // Or write to an XML file -- same TDestination, different destination format
 var loader = new XmlSingleStreamLoader<DestinationContact>(stream, xmlOptions, logger);
 
-// Or write to a database -- same TDestination, totally different destination model
+// Or write to a database -- same TDestination, totally different destination model.
+// The auto-generated INSERT needs [Table("contacts")] on DestinationContact
+// (or use a DbLoader constructor that takes your own command text).
 var loader = new DbLoader<DestinationContact>
 (
     connection,
     WriteMode.Insert,
+    new DbLoaderOptions(),
     logger: logger
 );
 ```
@@ -402,11 +407,6 @@ public class EmployeeTransformer
                 continue;
             }
 
-            if (CurrentItemCount >= MaximumItemCount)
-            {
-                break;
-            }
-
             var deptKey = emp.Department ?? string.Empty;
             var deptCode = DeptMap.TryGetValue(deptKey, out var code) ? code : "UNKN";
 
@@ -420,6 +420,12 @@ public class EmployeeTransformer
 
             IncrementCurrentItemCount();
             yield return output;
+
+            // Stop as soon as the limit is reached, so the item after it is never pulled
+            if (CurrentItemCount >= MaximumItemCount)
+            {
+                break;
+            }
         }
     }
 

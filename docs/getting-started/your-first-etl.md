@@ -86,6 +86,7 @@ var extractor = new DbExtractor<Employee>
 (
     connection,
     "SELECT id, first_name, last_name, email, hire_date FROM employees",
+    new DbExtractorOptions(),
     logger: extractorLogger
 );
 

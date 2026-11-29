@@ -105,11 +105,6 @@ protected override async IAsyncEnumerable<OutputRecord> TransformWorkerAsync
             continue;
         }
 
-        if (CurrentItemCount >= MaximumItemCount)
-        {
-            break;
-        }
-
         OutputRecord? output;
         try
         {
@@ -124,6 +119,12 @@ protected override async IAsyncEnumerable<OutputRecord> TransformWorkerAsync
 
         IncrementCurrentItemCount();
         yield return output;
+
+        // Stop as soon as the limit is reached, so the item after it is never pulled
+        if (CurrentItemCount >= MaximumItemCount)
+        {
+            break;
+        }
     }
 }
 ```
@@ -140,7 +141,7 @@ Each library throws its own exception families and may expose configurable handl
 | [FixedWidth](../libraries/fixedwidth.md) | `MalformedLineException` hierarchy (line-too-short, field conversion failures, field overflow) | `MalformedLineHandling` and `BlankLineHandling` enums let you pick between throwing, skipping, or returning a default per malformed / blank line |
 | [JSON](../libraries/json.md) | `JsonException` from the underlying serializer on malformed JSON | Serializer-options flags control strictness (case sensitivity, null handling, comment tolerance) |
 | [XML](../libraries/xml.md) | `XmlException` on malformed XML; `InvalidOperationException` on type-mapping failures | Reader-settings control DTD processing, whitespace, and validation |
-| [DbClient](../libraries/dbclient.md) | Provider-specific `DbException` subclasses (`SqlException`, `NpgsqlException`, etc.) on database errors | Caller owns the connection and transaction; handle via normal ADO.NET patterns |
+| [DbClient](../libraries/dbclient.md) | Provider-specific `DbException` subclasses (`SqlException`, `NpgsqlException`, etc.) on database errors | A transaction you pass is yours to commit or roll back; without one the loader commits on success and rolls back on failure (with `BatchCommitSize`, only the current chunk). `DbLoaderOptions.ErrorHandling` picks `RowErrorHandling.Abort` (the default: the first failed row ends the load) or `Skip` (record the failure and continue, per-record path only), and `MaxErrorCount` aborts after that many failed rows |
 
 For per-library exception-catching recipes, see each library's README:
 

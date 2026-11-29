@@ -37,14 +37,26 @@ All six classes stream records without buffering the entire input, and accept an
 ## Quick example
 
 ```csharp
-// Convert JSONL -> single JSON array
+// Convert JSONL -> single JSON array. Each component takes its own typed logger:
+// ILogger<JsonLineExtractor<Person>> and ILogger<JsonSingleStreamLoader<Person>> (both optional).
 using var inputStream = File.OpenRead("data.jsonl");
-var extractor = new JsonLineExtractor<Person>(inputStream, logger);
+var extractor = new JsonLineExtractor<Person>(inputStream, extractorLogger);
 
 using var outputStream = File.Create("output.json");
-var loader = new JsonSingleStreamLoader<Person>(outputStream, logger);
+var loader = new JsonSingleStreamLoader<Person>(outputStream, loaderLogger);
 
-await loader.LoadAsync(extractor.ExtractAsync(cancellationToken), cancellationToken);
+// No reshaping, so pass the items through unchanged (Wolfgang.Etl.Transformers)
+var transformer = new PassThroughTransformer<Person>();
+
+await loader.LoadAsync
+(
+    transformer.TransformAsync
+    (
+        extractor.ExtractAsync(cancellationToken),
+        cancellationToken
+    ),
+    cancellationToken
+);
 ```
 
 ## More detail
