@@ -334,7 +334,9 @@ var loader = new JsonLineLoader<DestinationContact>(stream, logger);
 // Or write to an XML file -- same TDestination, different destination format
 var loader = new XmlSingleStreamLoader<DestinationContact>(stream, xmlOptions, logger);
 
-// Or write to a database -- same TDestination, totally different destination model
+// Or write to a database -- same TDestination, totally different destination model.
+// The auto-generated INSERT needs [Table("contacts")] on DestinationContact
+// (or use a DbLoader constructor that takes your own command text).
 var loader = new DbLoader<DestinationContact>
 (
     connection,

@@ -119,9 +119,15 @@ The loader pulls from the transformer, which pulls from the extractor, so the fi
 ## Variations
 
 - **Another file format.** Swap the extractor; the transformer and loader do not change. `CsvExtractor<T>` (`Wolfgang.Etl.Csv`, takes a `StreamReader`), `XmlSingleStreamExtractor<T>` (`Wolfgang.Etl.Xml`) and `FixedWidthExtractor<T>` (`Wolfgang.Etl.FixedWidth`) all yield items from a stream the same way.
-- **A database other than SQL Server.** `SqlBulkCopyLoader<T>` is SQL Server only. For any ADO.NET provider use `DbLoader<T>` from `Wolfgang.Etl.DbClient` with `WriteMode.Insert`; it maps the record to a table through `[Table]` / `[Column]` attributes and batches the inserts:
+- **A database other than SQL Server.** `SqlBulkCopyLoader<T>` is SQL Server only. For any ADO.NET provider use `DbLoader<T>` from `Wolfgang.Etl.DbClient` with `WriteMode.Insert`; it maps the record to a table through `[Table]` / `[Column]` attributes (from `System.ComponentModel.DataAnnotations.Schema`) and batches the inserts. The auto-generated `INSERT` needs `[Table]` on the record type, or the loader throws `InvalidOperationException`, so name the target table on `OrderRow`:
 
     ```csharp
+    [Table("OrderLines", Schema = "dbo")]
+    public record OrderRow
+    {
+        // ... same properties as above
+    }
+
     var loader = new DbLoader<OrderRow>
     (
         connection,
