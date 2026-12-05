@@ -88,7 +88,7 @@ public class PersonToContactTransformer
             var contact = new DestinationContact
             {
                 FullName = $"{person.first_name} {person.last_name}",
-                BirthDate = DateTime.TryParse(person.date_of_birth, out var dob) ? dob : null,
+                BirthDate = DateTime.TryParse(person.date_of_birth, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dob) ? dob : null,
             };
 
             IncrementCurrentItemCount();
@@ -129,7 +129,7 @@ async IAsyncEnumerable<DestinationContact> TransformPeople
         yield return new DestinationContact
         {
             FullName = $"{person.first_name} {person.last_name}",
-            BirthDate = DateTime.TryParse(person.date_of_birth, out var dob)
+            BirthDate = DateTime.TryParse(person.date_of_birth, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dob)
                 ? dob
                 : null,
         };
