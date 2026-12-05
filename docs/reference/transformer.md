@@ -24,6 +24,7 @@ The transformer is the second step in the ETL process, converting data from the 
 
     !!! note "Wolfgang.Etl.Transformers"
         Generic transformers that are broadly reusable (validators, format converters, pass-through) live in the published `Wolfgang.Etl.Transformers` package: pass-through, select / where / distinct / chunk / take / skip, buffering, throttling and chaining — see [Chris-Wolfgang/ETL-Transformers](https://github.com/Chris-Wolfgang/ETL-Transformers).
+
 1. Each `Transformer<TSource, TDestination>` should be interchangeable for any other `Transformer<TSource, TDestination>`, where `TSource` and `TDestination` are of the same type. This allows your application to swap transformers at compile time or runtime, making your ETL more flexible.
 1. A transformer is responsible for handling any exceptions that may occur during the transformation process, including but not limited to invalid values and missing values.
 1. The data to transform is received as an asynchronous stream of type `TSource`, transformed, and returned as an asynchronous stream of type `TDestination`, allowing for efficient processing by any additional transformer(s) and the loader.

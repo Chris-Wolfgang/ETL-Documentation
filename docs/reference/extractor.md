@@ -26,6 +26,7 @@ The extractor is the first step in the ETL process, responsible for pulling data
 1. The extracted data is returned as an asynchronous stream of type `TSource`, allowing for efficient processing by the transformer and loader components of the ETL pipeline. Whenever possible, the extractor should retrieve 1 item at a time.
 
     > For performance reasons it may be necessary to extract more than one item at a time and buffer them until they are requested. However, the extractor should not retrieve large amounts of data, which will consume large amounts of memory and other resources and delay processing of the first item. For example, an extractor that loads a CSV file may find it more efficient to prefetch a few rows at a time, but should not load the entire file at once, as some files may be gigabytes in size.
+
 1. The extractor should **not** do any transformation of the data. Transforming the data is the responsibility of the transformer. Its sole responsibility is to retrieve data from the source and provide it in its raw form to the transformer.
 
     > Occasionally, some minimal transformation may be necessary to ensure the data is in a suitable format for further processing. For example, a JSON extractor might read a file of JSON and deserialize it into a list of objects, which would then be passed to the transformer for further processing. An alternative approach would be to pass the JSON as a string to a JSON transformer, which would then deserialize it into objects and pass it to the next transformer in the pipeline.

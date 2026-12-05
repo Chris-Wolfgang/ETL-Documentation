@@ -26,6 +26,7 @@ The loader is the final step in the ETL process, writing data to the final desti
 1. The data is passed to the loader as an asynchronous stream of type `TDestination`, allowing for efficient processing by the loader. Whenever possible, the loader should write 1 item at a time.
 
     > For performance reasons it may be necessary to buffer items and write them in small batches. However, the loader should not accumulate large amounts of data in memory before writing. For example, a loader that writes to a CSV file may find it more efficient to flush a few rows at a time, but should not hold the entire dataset in memory before writing, as some pipelines may contain gigabytes of data.
+
 1. The loader should **not** do any transformation of the data. Transforming the data is the responsibility of the transformer. Its sole responsibility is to write data to the destination.
 
     > Occasionally, some minimal transformation may be necessary to ensure the data is in a suitable format for the destination. For example, a CSV loader might serialize each record to a delimited string before writing. This kind of format-specific serialization is acceptable; business-logic transformation belongs in a transformer.
