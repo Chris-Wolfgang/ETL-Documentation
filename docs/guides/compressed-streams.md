@@ -1,6 +1,6 @@
 # Reading and Writing Compressed Files and Streams
 
-Because every extractor and loader in this framework accepts a `Stream`, compression is applied at the call site by wrapping the underlying stream — the extractor and loader themselves stay format-specific and never need to know the bytes are compressed.
+Because the file-format extractors and loaders in this framework read from or write to a `Stream` (the CSV ones through a `StreamReader` / `StreamWriter` over it), compression is applied at the call site by wrapping the underlying stream — the extractor and loader themselves stay format-specific and never need to know the bytes are compressed.
 
 This page shows how to read and write the three compression formats built into .NET (`GZipStream`, `BrotliStream`, `DeflateStream`) with any extractor or loader.
 
@@ -58,6 +58,18 @@ var extractor = new JsonLineExtractor<Person>(deflate, logger);
 ## Other Formats
 
 The examples above use JSON Lines, but nothing about them is JSON-specific. Every extractor and loader that takes a `Stream` works the same way.
+
+### CSV
+
+`CsvExtractor<T>` takes a `StreamReader` and `CsvLoader<T>` a `StreamWriter`, so put the reader or writer over the compression stream:
+
+```csharp
+using var fileStream = File.OpenRead("orders.csv.gz");
+using var gzip = new GZipStream(fileStream, CompressionMode.Decompress);
+using var reader = new StreamReader(gzip);
+
+var extractor = new CsvExtractor<Order>(reader);
+```
 
 ### JSON array (single document)
 
