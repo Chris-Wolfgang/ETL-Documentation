@@ -6,7 +6,7 @@
 
 - .NET Framework 4.6.2 or later (`net462`, `net472`, `net48` and `net481` assets)
 - .NET 5 or later (`net5.0` through `net10.0` assets; Abstractions, ErrorPolicies, TestKit, Csv, FixedWidth and Transformers also ship `net11.0`)
-- Any other runtime that supports `netstandard2.0` (for example .NET Core 3.1, which uses the `netstandard2.0` asset and is no longer tested)
+- Any other runtime that supports `netstandard2.0` (for example .NET Core 3.1, which uses the `netstandard2.0` asset; every library runs its unit tests on `netcoreapp3.1` to cover that asset)
 
 You can install a [.NET SDK](https://dotnet.microsoft.com/download) for any of those.
 
