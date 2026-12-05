@@ -123,7 +123,7 @@ Transforms data from the source format to the destination format by enumerating 
 
 `items` — [`IAsyncEnumerable<TSource>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1), an asynchronous stream of items of type `TSource`, representing the data to be transformed.
 
-`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.progress-1), an object that will be used to report the current progress of the transformer.
+`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the transformer.
 
 ##### Returns
 
@@ -154,7 +154,7 @@ Transforms data from the source format to the destination format by enumerating 
 
 `items` — [`IAsyncEnumerable<TSource>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1), an asynchronous stream of items of type `TSource`, representing the data to be transformed.
 
-`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.progress-1), an object that will be used to report the current progress of the transformer.
+`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the transformer.
 
 `cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
@@ -324,7 +324,7 @@ Transforms data from the source format to the destination format by enumerating 
 
 `items` — [`IAsyncEnumerable<TSource>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1), an asynchronous stream of items of type `TSource`, representing the data to be transformed.
 
-`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.progress-1), an object that will be used to report the current progress of the transformer.
+`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the transformer.
 
 ##### Returns
 
@@ -343,7 +343,7 @@ Transforms data asynchronously with both progress reporting and cancellation.
 
 `items` — [`IAsyncEnumerable<TSource>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1), an asynchronous stream of items of type `TSource`, representing the data to be transformed.
 
-`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.progress-1), an object that will be used to report the current progress of the transformer.
+`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the transformer.
 
 `cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 

@@ -114,7 +114,7 @@ Extracts data from the source by enumerating it asynchronously.
 
 ##### Parameters
 
-`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.progress-1), an object that will be used to report the current progress of the extractor.
+`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the extractor.
 
 ##### Returns
 
@@ -141,7 +141,7 @@ Extracts data from the source by enumerating it asynchronously.
 
 ##### Parameters
 
-`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.progress-1), an object that will be used to report the current progress of the extractor.
+`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the extractor.
 
 `cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
@@ -305,7 +305,7 @@ Extracts data from the source by enumerating it asynchronously, periodically rep
 
 ##### Parameters
 
-`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.progress-1), an object that will be used to report the current progress of the extractor.
+`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the extractor.
 
 ##### Returns
 
@@ -322,7 +322,7 @@ Extracts data from the source asynchronously with both progress reporting and ca
 
 ##### Parameters
 
-`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.progress-1), an object that will be used to report the current progress of the extractor.
+`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the extractor.
 
 `cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
