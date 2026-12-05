@@ -142,9 +142,9 @@ This is the core of your transformer. It is an `async` iterator method that cons
                 continue;
             }
 
-            // Type conversion + validation
-            if (!int.TryParse(raw.Quantity, out var quantity) ||
-                !decimal.TryParse(raw.UnitPrice, out var unitPrice))
+            // Type conversion + validation (the file's format does not change with the machine's culture)
+            if (!int.TryParse(raw.Quantity, NumberStyles.Integer, CultureInfo.InvariantCulture, out var quantity) ||
+                !decimal.TryParse(raw.UnitPrice, NumberStyles.Number, CultureInfo.InvariantCulture, out var unitPrice))
             {
                 _logger.LogWarning("Skipping line with invalid number: {Raw}", raw);
                 IncrementCurrentSkippedItemCount();
@@ -173,6 +173,8 @@ This is the core of your transformer. It is an `async` iterator method that cons
         }
     }
 ```
+
+The numbers are parsed with `CultureInfo.InvariantCulture` (from `System.Globalization`) because the text comes from a file whose format is fixed. With the current culture, `"5.00"` reads as 500 under `de-DE` and fails to parse under `fr-FR`, so the same ETL would load different values, and the test in Step 7 would fail, depending on the machine it runs on.
 
 ### Critical Rules
 
