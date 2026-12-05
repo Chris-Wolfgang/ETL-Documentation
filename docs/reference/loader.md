@@ -118,7 +118,7 @@ Asynchronously enumerates the items passed in and writes them to the destination
 
 `items` — [`IAsyncEnumerable<TDestination>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1), an asynchronous stream of items of type `TDestination`, representing the data to be written.
 
-`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.progress-1), an object that will be used to report the current progress of the loader.
+`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the loader.
 
 ##### Returns
 
@@ -147,7 +147,7 @@ Asynchronously enumerates the items passed in and writes them to the destination
 
 `items` — [`IAsyncEnumerable<TDestination>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1), an asynchronous stream of items of type `TDestination`, representing the data to be written.
 
-`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.progress-1), an object that will be used to report the current progress of the loader.
+`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the loader.
 
 `cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
@@ -315,7 +315,7 @@ Writes data to the destination asynchronously, periodically reporting progress.
 
 `items` — [`IAsyncEnumerable<TDestination>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1), an asynchronous stream of items of type `TDestination`, representing the data to be loaded.
 
-`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.progress-1), an object that will be used to report the current progress of the loader.
+`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the loader.
 
 ##### Returns
 
@@ -334,7 +334,7 @@ Writes data to the destination asynchronously with both progress reporting and c
 
 `items` — [`IAsyncEnumerable<TDestination>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1), an asynchronous stream of items of type `TDestination`, representing the data to be loaded.
 
-`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.progress-1), an object that will be used to report the current progress of the loader.
+`progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the loader.
 
 `cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
