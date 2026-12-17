@@ -20,10 +20,11 @@ Bugs in the libraries themselves belong in the library's own repository (for exa
 ## Getting Started
 
 1. **Fork the repository** and clone it locally.
-2. Install the site generator (Python 3 and pip required):
+2. Install the site generator (Python 3.12 and pip required; 3.12 is the version `requirements.txt` is
+   compiled for and the one the CI docs build uses):
 
    ```bash
-   pip install -r requirements.txt
+   pip install --require-hashes -r requirements.txt
    ```
 
 3. Preview the site while you edit:

@@ -26,17 +26,18 @@ Comprehensive guides, architecture reference, and cookbook for the [Wolfgang.Etl
 
 ### Prerequisites
 
-- Python 3.x
+- Python 3.12 (the version `requirements.txt` is compiled for, and the one the CI docs build uses)
 - pip
 
 ### Setup
 
 ```bash
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.txt
 ```
 
 `requirements.txt` is a hash-locked closure generated from `requirements.in`, so `pip` installs exactly the
-pinned versions. To change a version, edit `requirements.in` and regenerate:
+pinned versions. `--require-hashes` is the same flag the CI build uses: it makes any unhashed line an error
+instead of a silent unpinned install. To change a version, edit `requirements.in` and regenerate:
 
 ```bash
 pip install pip-tools
