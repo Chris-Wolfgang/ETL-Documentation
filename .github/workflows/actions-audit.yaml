@@ -45,7 +45,8 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: 'stable'
+          # A minor version, not 'stable', so a new Go release cannot change the gate unannounced.
+          go-version: '1.27'
           # No go.mod/go.sum here to key a module cache on: with caching on, setup-go
           # warns "Restore cache failed: Dependencies file is not found" on every run.
           cache: false
@@ -72,7 +73,8 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: '3.x'
+          # A minor version, not '3.x', so a new CPython release cannot change the gate unannounced.
+          python-version: '3.12'
 
       - name: Install zizmor
         # Hash-pinned rather than a bare `pip install zizmor` (OSSF Scorecard
