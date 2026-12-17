@@ -16,7 +16,7 @@ A file belongs to the first area whose pattern it matches. The whole repository 
 
 | Id | Name | Meaning |
 |---|---|---|
-| I1 | api-accuracy | Every type, member, option and code sample matches the current published packages (Abstractions 0.28.0 surface: `ExtractorBase` / `TransformerBase` / `LoaderBase`, `ExtractWorkerAsync` / `TransformWorkerAsync` / `LoadWorkerAsync`, `CreateProgressReport`, `CurrentItemCount`, `SkipItemCount` / `MaximumItemCount`, `EtlPipeline`); no obsolete members (`Report.CurrentCount`) and no invented APIs. |
+| I1 | api-accuracy | Every type, member, option and code sample matches the current published packages (Abstractions 0.29.0 surface: `ExtractorBase` / `TransformerBase` / `LoaderBase`, `ExtractWorkerAsync` / `TransformWorkerAsync` / `LoadWorkerAsync`, `CreateProgressReport`, `CurrentItemCount`, `SkipItemCount` / `MaximumItemCount`, `EtlPipeline`); no obsolete members (`Report.CurrentCount`) and no invented APIs. |
 | I2 | sample-correctness | Code samples compile against the package versions they name, follow the fleet C# style (Allman braces, multi-line argument lists, fluent chains with the entry call on its own line), use async I/O, and call `IncrementCurrentItemCount` once per item. |
 | I3 | version-consistency | Package names and versions in `installation.md`, library pages and samples agree with each other and with the released packages; library pages stay thin catalog pages that link out to each library's repository, README, examples and releases. |
 | I4 | links-and-nav | `mkdocs build --strict` passes: every page is in the `mkdocs.yml` nav, every internal link and anchor resolves, and reference-page anchors linked from other pages exist. |
