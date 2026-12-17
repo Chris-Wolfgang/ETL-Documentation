@@ -7,7 +7,7 @@ ADO.NET database extractor and loader.
 | **NuGet** | `Wolfgang.Etl.DbClient` |
 | **Version** | ![NuGet](https://img.shields.io/nuget/v/Wolfgang.Etl.DbClient) |
 | **Dependencies** | Wolfgang.Etl.Abstractions, Dapper, Microsoft.Extensions.Logging.Abstractions, System.ComponentModel.Annotations, Microsoft.Bcl.AsyncInterfaces (older targets) |
-| **Target Frameworks** | net462, net472, net48, net481, netstandard2.0, net5.0, net6.0, net7.0, net8.0, net9.0, net10.0 |
+| **Target Frameworks** | net462, net472, net48, net481, netstandard2.0, net5.0, net6.0, net7.0, net8.0, net9.0, net10.0, net11.0 |
 | **Source** | [Etl-DbClient](https://github.com/Chris-Wolfgang/Etl-DbClient) |
 
 ## What it does

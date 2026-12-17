@@ -6,8 +6,8 @@ API reference for the `Wolfgang.Etl.TestKit` and `Wolfgang.Etl.TestKit.Xunit` pa
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `Wolfgang.Etl.TestKit` | 0.28.0 | Test doubles (`TestExtractor<T>`, `TestTransformer<T>`, `TestLoader<T>`, fault / delay / retry / snapshot doubles) and deterministic timing helpers (`ManualProgressTimerCore`, `ManualTimeSource`) |
-| `Wolfgang.Etl.TestKit.Xunit` | 0.28.0 | Contract test base classes for xUnit, plus `ManualProgressTimer`, `SynchronousProgress<T>`, `ProgressCapture<T>` and `ProgressAssert` |
+| `Wolfgang.Etl.TestKit` | 0.29.0 | Test doubles (`TestExtractor<T>`, `TestTransformer<T>`, `TestLoader<T>`, fault / delay / retry / snapshot doubles) and deterministic timing helpers (`ManualProgressTimerCore`, `ManualTimeSource`) |
+| `Wolfgang.Etl.TestKit.Xunit` | 0.29.0 | Contract test base classes for xUnit, plus `ManualProgressTimer`, `SynchronousProgress<T>`, `ProgressCapture<T>` and `ProgressAssert` |
 
 
 ## Why Use TestKit?
@@ -253,8 +253,8 @@ With just the two factory methods, the base class provides the full `ExtractorBa
 In your test project `.csproj`:
 
 ```xml
-<PackageReference Include="Wolfgang.Etl.TestKit" Version="0.28.0" />
-<PackageReference Include="Wolfgang.Etl.TestKit.Xunit" Version="0.28.0" />
+<PackageReference Include="Wolfgang.Etl.TestKit" Version="0.29.0" />
+<PackageReference Include="Wolfgang.Etl.TestKit.Xunit" Version="0.29.0" />
 <PackageReference Include="xunit" Version="2.9.3" />
 <!-- net8.0 and later: runner 3.x. Test projects that also target net462 to net7.0: 2.8.2 -->
 <PackageReference Include="xunit.runner.visualstudio" Version="3.0.1" />
