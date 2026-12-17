@@ -338,16 +338,16 @@ public async Task ExtractAsync_when_blank_lines_present_skips_them()
 ```csharp
 // Simple usage
 using var stream = File.OpenRead("data.jsonl");
-var extractor = new JsonLineExtractor<Person>(stream, logger);
+var extractor = new JsonLineExtractor<PersonRecord>(stream, logger);
 
 await foreach (var person in extractor.ExtractAsync(cancellationToken))
 {
-    Console.WriteLine(person.Name);
+    Console.WriteLine(person.FirstName);
 }
 
 // With skip and maximum: configure them when the extractor is constructed
 using var pagedStream = File.OpenRead("data.jsonl");
-var paged = new JsonLineExtractor<Person>
+var paged = new JsonLineExtractor<PersonRecord>
 (
     pagedStream,
     serializerOptions: null,

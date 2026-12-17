@@ -54,7 +54,7 @@ var options = new JsonSerializerOptions
 var loader = new JsonLineLoader<MyRecord>(stream, options, logger);
 
 // or, through the options record
-var loader = new JsonLineLoader<MyRecord>
+var loaderFromRecord = new JsonLineLoader<MyRecord>
 (
     stream,
     new JsonLineLoaderOptions { SerializerOptions = options },
