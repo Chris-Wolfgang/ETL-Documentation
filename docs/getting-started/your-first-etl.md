@@ -67,6 +67,8 @@ public class EmployeePassThrough : TransformerBase<Employee, Employee, Report>
 }
 ```
 
+For brevity this pass-through has no constructor that takes `TransformerOptions`, so `SkipItemCount` and `MaximumItemCount` stay at their defaults and the worker does not apply them. A reusable transformer passes the options to `base(options)` and applies both in its worker, as [Your First Transformer](your-first-transformer.md) shows.
+
 !!! tip "Use the built-in PassThroughTransformer&lt;T&gt; in real code"
     The class above is written out so you can see what a transformer does. `Wolfgang.Etl.Transformers` ships the same thing ready-made — add the package (`dotnet add package Wolfgang.Etl.Transformers`) and the whole step becomes one line: `var transformer = new PassThroughTransformer<Employee>();`.
 
