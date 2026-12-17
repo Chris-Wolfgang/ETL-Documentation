@@ -11,7 +11,7 @@ If you are new to the framework, start with [Getting Started](../getting-started
 - **[Progress Reporting](progress-reporting.md)** — the `IProgress<T>` pattern, tuning `ReportingInterval`, custom progress types, monitoring all pipeline stages, console progress bars.
 - **[Custom Parsers & Converters](custom-parsers.md)** — the customization hooks each library exposes, with one example per library and a composition pattern for stacking multiple rules inside a delegate.
 - **[Performance](performance.md)** — framework-level performance characteristics, streaming vs. materializing, tuning `SkipItemCount` / `MaximumItemCount` / `ReportingInterval`, profiling recipes.
-- **[Reading and Writing Compressed Files and Streams](compressed-streams.md)** — wrap any extractor or loader with `GZipStream`, `BrotliStream`, or `DeflateStream` for transparent compression.
+- **[Reading and Writing Compressed Files and Streams](compressed-streams.md)** — wrap the stream under any extractor or loader that reads from or writes to a `Stream` (or a `StreamReader` / `StreamWriter` over one) in `GZipStream`, `BrotliStream`, or `DeflateStream` for transparent compression.
 
 ## Related
 
