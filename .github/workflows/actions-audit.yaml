@@ -91,8 +91,11 @@ jobs:
         # failure (bad install, bad YAML, API error) and must fail the job —
         # the old `|| true` turned those into a false green. Findings are
         # gated by the step after the upload, so annotations always land.
+        # .github/actions/ is passed too so the composite actions (the docs
+        # toolchain pins in build-docs/action.yml) are audited as well;
+        # zizmor discovers action.yml files under a directory input.
         run: |
-          zizmor --format sarif .github/workflows/ > zizmor.sarif
+          zizmor --format sarif .github/workflows/ .github/actions/ > zizmor.sarif
           if ! jq -e '.runs[0].results | type == "array"' zizmor.sarif >/dev/null; then
             echo "::error::zizmor produced no SARIF results array — see the log above."
             exit 1
