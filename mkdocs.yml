@@ -42,6 +42,10 @@ markdown_extensions:
   - toc:
       permalink: true
 
+# Internal review artefacts stay in the repo but are not published.
+exclude_docs: |
+  review/
+
 nav:
   - Home: index.md
   - Architecture: architecture.md
