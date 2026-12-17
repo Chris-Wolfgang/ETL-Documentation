@@ -169,7 +169,15 @@ public class CustomerFileExtractor : ExtractorBase<CustomerRecord, ImportProgres
 
 
 
-    public CustomerFileExtractor(TextReader reader, string fileName)
+    // Pass options to base(options) so callers can set SkipItemCount,
+    // MaximumItemCount and ReportingInterval
+    public CustomerFileExtractor
+    (
+        TextReader reader,
+        string fileName,
+        ExtractorOptions? options = null
+    )
+        : base(options)
     {
         _reader = reader ?? throw new ArgumentNullException(nameof(reader));
         CurrentFileName = fileName;
@@ -186,6 +194,8 @@ public class CustomerFileExtractor : ExtractorBase<CustomerRecord, ImportProgres
         [EnumeratorCancellation] CancellationToken token
     )
     {
+        var skipBudget = SkipItemCount;
+
         string? line;
         while ((line = await _reader.ReadLineAsync().ConfigureAwait(false)) is not null)
         {
@@ -198,8 +208,22 @@ public class CustomerFileExtractor : ExtractorBase<CustomerRecord, ImportProgres
                 continue;
             }
 
+            // The base class validates SkipItemCount and MaximumItemCount;
+            // the worker applies them
+            if (skipBudget > 0)
+            {
+                skipBudget--;
+                IncrementCurrentSkippedItemCount();
+                continue;
+            }
+
             IncrementCurrentItemCount();
             yield return CustomerRecord.Parse(line);
+
+            if (CurrentItemCount >= MaximumItemCount)
+            {
+                break;
+            }
         }
     }
 
