@@ -20,14 +20,16 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions: read-all
+# Both jobs declare the grants they need, so the workflow-level default stays least-privilege.
+permissions:
+  contents: read
 
 concurrency:
   group: scorecard-${{ github.ref }}
-  # Only a superseded pull_request run is cancelled. A push to main is never cancelled:
-  # with cancel-in-progress on every event, two merges a few minutes apart left the
-  # earlier merge commit with a cancelled run and no result for it on main.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # Never cancelled: there is no pull_request trigger, and a push to main must keep its run.
+  # With cancel-in-progress on, two merges a few minutes apart left the earlier merge commit
+  # with a cancelled run and no result for it on main.
+  cancel-in-progress: false
 
 jobs:
   analysis:
