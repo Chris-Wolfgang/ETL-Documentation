@@ -311,18 +311,18 @@ Because all extractors implement the same interfaces, you can swap data sources 
 
 ```csharp
 // Read from JSONL
-var extractor = new JsonLineExtractor<SourcePerson>(jsonStream, logger);
+var jsonExtractor = new JsonLineExtractor<SourcePerson>(jsonStream, jsonLogger);
 
 // Or read from an XML file -- same TRecord, different source format
-var extractor = new XmlSingleStreamExtractor<SourcePerson>(xmlStream, xmlOptions, logger);
+var xmlExtractor = new XmlSingleStreamExtractor<SourcePerson>(xmlStream, xmlOptions, xmlLogger);
 
 // Or read from a database -- same TRecord, totally different source model
-var extractor = new DbExtractor<SourcePerson>
+var dbExtractor = new DbExtractor<SourcePerson>
 (
     connection,
     "SELECT first_name, last_name, date_of_birth FROM persons",
     new DbExtractorOptions(),
-    logger: logger
+    logger: dbLogger
 );
 ```
 
@@ -330,20 +330,20 @@ The transformer and loader do not care where the data came from — file, stream
 
 ```csharp
 // Write to JSONL
-var loader = new JsonLineLoader<DestinationContact>(stream, logger);
+var jsonLoader = new JsonLineLoader<DestinationContact>(stream, jsonLogger);
 
 // Or write to an XML file -- same TDestination, different destination format
-var loader = new XmlSingleStreamLoader<DestinationContact>(stream, xmlOptions, logger);
+var xmlLoader = new XmlSingleStreamLoader<DestinationContact>(stream, xmlOptions, xmlLogger);
 
 // Or write to a database -- same TDestination, totally different destination model.
 // The auto-generated INSERT needs [Table("contacts")] on DestinationContact
 // (or use a DbLoader constructor that takes your own command text).
-var loader = new DbLoader<DestinationContact>
+var dbLoader = new DbLoader<DestinationContact>
 (
     connection,
     WriteMode.Insert,
     new DbLoaderOptions(),
-    logger: logger
+    logger: dbLogger
 );
 ```
 

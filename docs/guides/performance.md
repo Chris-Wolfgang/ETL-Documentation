@@ -24,7 +24,9 @@ When a library offers both a `Stream` constructor and a `TextReader` constructor
 // Preferred: use the Stream constructor
 using var stream = File.OpenRead("data.txt");
 var extractor = new FixedWidthExtractor<MyRecord>(stream, logger: logger);
+```
 
+```csharp
 // Alternative: manual large buffer with TextReader constructor
 using var stream = File.OpenRead("data.txt");
 using var reader = new StreamReader
