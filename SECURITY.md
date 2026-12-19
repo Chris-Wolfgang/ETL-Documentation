@@ -48,7 +48,7 @@ the deadline passes, not after.
 3. **Fix** — the fix is developed in a temporary private fork attached to the advisory, so nothing
    about the vulnerability is visible in public pull requests until the fix is released.
 4. **Release** — the fix is merged to `main` and the documentation site is redeployed.
-5. **Publish** — the advisory is published, which notifies dependents through Dependabot. A CVE is
+5. **Publish** — the advisory is published. A CVE is
    requested from GitHub for confirmed vulnerabilities; assignment is GitHub's decision, so the
    advisory may publish without one. Publication happens when the fix is deployed, or after 90 days from the
    initial report if no fix is possible, whichever comes first.

@@ -27,7 +27,7 @@ The interfaces enable mocking and substitution in tests without depending on the
 
 ## Base Classes
 
-The interfaces above are the contract; the base classes are the easy way to implement that contract. Inheriting from `ExtractorBase`, `TransformerBase`, or `LoaderBase` gives you all four interface implementations plus orchestration (cancellation wiring, progress reporting, skip/max enforcement, the timer-injection pattern) for free, leaving you to implement just one worker method.
+The interfaces above are the contract; the base classes are the easy way to implement that contract. Inheriting from `ExtractorBase`, `TransformerBase`, or `LoaderBase` gives you all four interface implementations plus orchestration (cancellation wiring, progress reporting, validation of the skip/max settings, the progress timer) for free, leaving you to implement just one worker method.
 
 ### ExtractorBase&lt;TSource, TProgress&gt;
 

@@ -32,14 +32,14 @@ The framework ships as several focused NuGet packages. See [Installation](gettin
 
 The `Wolfgang.Etl.Abstractions` package contains the interfaces (`IExtractAsync`, `ITransformAsync`, `ILoadAsync` and their cancellation/progress variants) that every component in the framework is built on. These interfaces are what makes the design flexible by allowing users to swap out one component for another. In addition to the interfaces, the library contains abstract base classes (`ExtractorBase`, `TransformerBase`, `LoaderBase`) that implement a lot of the boilerplate code, combined with the [TestKit](reference/testkit.md) making developing your own libraries easier.
 
-Every extractor, transformer, and loader built on the base classes gets these features for free:
+Every extractor, transformer, and loader built on the base classes exposes these features:
 
 | Feature | Description |
 |---------|-------------|
 | **Cancellation** | Pass a `CancellationToken` to any async method |
 | **Progress reporting** | Pass an `IProgress<TProgress>` to receive periodic callbacks |
-| **Skip items** | Set `SkipItemCount` to skip the first N items |
-| **Limit items** | Set `MaximumItemCount` to stop after N items |
+| **Skip items** | Set `SkipItemCount` to skip the first N items (the base class carries and validates the setting; the worker method applies it, as every shipped library does) |
+| **Limit items** | Set `MaximumItemCount` to stop after N items (validated by the base class, applied by the worker method) |
 | **Async streaming** | Items flow one at a time via `IAsyncEnumerable<T>` |
 | **Interchangeability** | Any extractor can replace any other extractor of the same `TSource` |
 

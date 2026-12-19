@@ -79,7 +79,7 @@ None.
 
 | Method | Description |
 |--------|-------------|
-| `ExtractAsync(CancellationToken cancellationToken)` | Extracts data asynchronously with the ability to cancel |
+| `ExtractAsync(CancellationToken token)` | Extracts data asynchronously with the ability to cancel |
 
 #### ExtractAsync\<TSource\>
 
@@ -87,7 +87,7 @@ Extracts data from the source by enumerating it asynchronously.
 
 ##### Parameters
 
-`cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
+`token` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
 ##### Returns
 
@@ -133,7 +133,7 @@ Extracts data from the source by enumerating it asynchronously.
 
 | Method | Description |
 |--------|-------------|
-| `ExtractAsync(IProgress<TProgress> progress, CancellationToken cancellationToken)` | Extracts data asynchronously reporting progress with the ability to cancel |
+| `ExtractAsync(IProgress<TProgress> progress, CancellationToken token)` | Extracts data asynchronously reporting progress with the ability to cancel |
 
 #### ExtractAsync\<TSource\>
 
@@ -143,7 +143,7 @@ Extracts data from the source by enumerating it asynchronously.
 
 `progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the extractor.
 
-`cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
+`token` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
 ##### Returns
 
@@ -286,13 +286,13 @@ None.
 [`IAsyncEnumerable<TSource>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1) — an asynchronous stream of items of type `TSource`, representing the extracted data.
 
 
-#### ExtractAsync(CancellationToken cancellationToken)
+#### ExtractAsync(CancellationToken token)
 
 Extracts data from the source by enumerating it asynchronously with the ability to cancel.
 
 ##### Parameters
 
-`cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
+`token` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
 ##### Returns
 
@@ -316,7 +316,7 @@ Extracts data from the source by enumerating it asynchronously, periodically rep
 [`ArgumentNullException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception) — thrown when the `progress` parameter is null.
 
 
-#### ExtractAsync(IProgress\<TProgress\> progress, CancellationToken cancellationToken)
+#### ExtractAsync(IProgress\<TProgress\> progress, CancellationToken token)
 
 Extracts data from the source asynchronously with both progress reporting and cancellation.
 
@@ -324,7 +324,7 @@ Extracts data from the source asynchronously with both progress reporting and ca
 
 `progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the extractor.
 
-`cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
+`token` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
 ##### Returns
 
