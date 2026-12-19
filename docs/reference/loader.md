@@ -79,7 +79,7 @@ Asynchronously enumerates the items passed in and writes them to the destination
 
 | Method | Description |
 |--------|-------------|
-| `LoadAsync(IAsyncEnumerable<TDestination> items, CancellationToken cancellationToken)` | Writes data to the destination with the ability to cancel |
+| `LoadAsync(IAsyncEnumerable<TDestination> items, CancellationToken token)` | Writes data to the destination with the ability to cancel |
 
 #### LoadAsync\<TDestination\> (CancellationToken token)
 
@@ -89,7 +89,7 @@ Asynchronously enumerates the items passed in and writes them to the destination
 
 `items` — [`IAsyncEnumerable<TDestination>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1), an asynchronous stream of items of type `TDestination`, representing the data to be written.
 
-`cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
+`token` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
 ##### Returns
 
@@ -137,7 +137,7 @@ Asynchronously enumerates the items passed in and writes them to the destination
 
 | Method | Description |
 |--------|-------------|
-| `LoadAsync(IAsyncEnumerable<TDestination> items, IProgress<TProgress> progress, CancellationToken cancellationToken)` | Writes data to the destination reporting progress with the ability to cancel |
+| `LoadAsync(IAsyncEnumerable<TDestination> items, IProgress<TProgress> progress, CancellationToken token)` | Writes data to the destination reporting progress with the ability to cancel |
 
 #### LoadAsync\<TDestination\>
 
@@ -149,7 +149,7 @@ Asynchronously enumerates the items passed in and writes them to the destination
 
 `progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the loader.
 
-`cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
+`token` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
 ##### Returns
 
@@ -291,8 +291,12 @@ Writes data to the destination by asynchronously enumerating `items`.
 
 [`Task`](https://learn.microsoft.com/en-us/dotnet/fundamentals/runtime-libraries/system-threading-tasks-task) — a task that represents the asynchronous operation. The task will complete when all items have been written to the destination.
 
+##### Exceptions
 
-#### LoadAsync(IAsyncEnumerable\<TDestination\> items, CancellationToken cancellationToken)
+[`ArgumentNullException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception) — thrown when the `items` parameter is null.
+
+
+#### LoadAsync(IAsyncEnumerable\<TDestination\> items, CancellationToken token)
 
 Writes data to the destination asynchronously with the ability to cancel.
 
@@ -300,11 +304,15 @@ Writes data to the destination asynchronously with the ability to cancel.
 
 `items` — [`IAsyncEnumerable<TDestination>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1), an asynchronous stream of items of type `TDestination`, representing the data to be loaded.
 
-`cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
+`token` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
 ##### Returns
 
 [`Task`](https://learn.microsoft.com/en-us/dotnet/fundamentals/runtime-libraries/system-threading-tasks-task) — a task that represents the asynchronous operation. The task will complete when all items have been written to the destination.
+
+##### Exceptions
+
+[`ArgumentNullException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception) — thrown when the `items` parameter is null.
 
 
 #### LoadAsync(IAsyncEnumerable\<TDestination\> items, IProgress\<TProgress\> progress)
@@ -323,10 +331,10 @@ Writes data to the destination asynchronously, periodically reporting progress.
 
 ##### Exceptions
 
-[`ArgumentNullException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception) — thrown when the `progress` parameter is null.
+[`ArgumentNullException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception) — thrown when the `items` or `progress` parameter is null.
 
 
-#### LoadAsync(IAsyncEnumerable\<TDestination\> items, IProgress\<TProgress\> progress, CancellationToken cancellationToken)
+#### LoadAsync(IAsyncEnumerable\<TDestination\> items, IProgress\<TProgress\> progress, CancellationToken token)
 
 Writes data to the destination asynchronously with both progress reporting and cancellation.
 
@@ -336,7 +344,7 @@ Writes data to the destination asynchronously with both progress reporting and c
 
 `progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the loader.
 
-`cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
+`token` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
 ##### Returns
 
@@ -344,7 +352,7 @@ Writes data to the destination asynchronously with both progress reporting and c
 
 ##### Exceptions
 
-[`ArgumentNullException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception) — thrown when the `progress` parameter is null.
+[`ArgumentNullException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception) — thrown when the `items` or `progress` parameter is null.
 
 
 ## LoaderBase\<TDestination\>

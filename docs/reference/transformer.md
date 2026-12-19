@@ -82,7 +82,7 @@ Transforms data from the source format to the destination format by enumerating 
 
 | Method | Description |
 |--------|-------------|
-| `TransformAsync(IAsyncEnumerable<TSource>, CancellationToken cancellationToken)` | Transforms data asynchronously with the ability to cancel |
+| `TransformAsync(IAsyncEnumerable<TSource>, CancellationToken token)` | Transforms data asynchronously with the ability to cancel |
 
 #### TransformAsync\<TSource, TDestination\>
 
@@ -92,7 +92,7 @@ Transforms data from the source format to the destination format by enumerating 
 
 `items` — [`IAsyncEnumerable<TSource>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1), an asynchronous stream of items of type `TSource`, representing the data to be transformed.
 
-`cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
+`token` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
 ##### Returns
 
@@ -144,7 +144,7 @@ Transforms data from the source format to the destination format by enumerating 
 
 | Method | Description |
 |--------|-------------|
-| `TransformAsync(IAsyncEnumerable<TSource>, IProgress<TProgress> progress, CancellationToken cancellationToken)` | Transforms data asynchronously reporting progress with the ability to cancel |
+| `TransformAsync(IAsyncEnumerable<TSource>, IProgress<TProgress> progress, CancellationToken token)` | Transforms data asynchronously reporting progress with the ability to cancel |
 
 #### TransformAsync\<TSource, TDestination, TProgress\>
 
@@ -156,7 +156,7 @@ Transforms data from the source format to the destination format by enumerating 
 
 `progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the transformer.
 
-`cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
+`token` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
 ##### Returns
 
@@ -300,8 +300,12 @@ Transforms data from the source format to the destination format by enumerating 
 
 [`IAsyncEnumerable<TDestination>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1) — an asynchronous stream of items of type `TDestination`, representing the transformed data.
 
+##### Exceptions
 
-#### TransformAsync(IAsyncEnumerable\<TSource\> items, CancellationToken cancellationToken)
+[`ArgumentNullException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception) — thrown when the `items` parameter is null.
+
+
+#### TransformAsync(IAsyncEnumerable\<TSource\> items, CancellationToken token)
 
 Transforms data from the source format to the destination format by enumerating it asynchronously with the ability to cancel.
 
@@ -309,11 +313,15 @@ Transforms data from the source format to the destination format by enumerating 
 
 `items` — [`IAsyncEnumerable<TSource>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1), an asynchronous stream of items of type `TSource`, representing the data to be transformed.
 
-`cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
+`token` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
 ##### Returns
 
 [`IAsyncEnumerable<TDestination>`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.iasyncenumerable-1) — an asynchronous stream of items of type `TDestination`, representing the transformed data.
+
+##### Exceptions
+
+[`ArgumentNullException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception) — thrown when the `items` parameter is null.
 
 
 #### TransformAsync(IAsyncEnumerable\<TSource\> items, IProgress\<TProgress\> progress)
@@ -332,10 +340,10 @@ Transforms data from the source format to the destination format by enumerating 
 
 ##### Exceptions
 
-[`ArgumentNullException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception) — thrown when the `progress` parameter is null.
+[`ArgumentNullException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception) — thrown when the `items` or `progress` parameter is null.
 
 
-#### TransformAsync(IAsyncEnumerable\<TSource\> items, IProgress\<TProgress\> progress, CancellationToken cancellationToken)
+#### TransformAsync(IAsyncEnumerable\<TSource\> items, IProgress\<TProgress\> progress, CancellationToken token)
 
 Transforms data asynchronously with both progress reporting and cancellation.
 
@@ -345,7 +353,7 @@ Transforms data asynchronously with both progress reporting and cancellation.
 
 `progress` — [IProgress\<TProgress\>](https://learn.microsoft.com/en-us/dotnet/api/system.iprogress-1), an object that will be used to report the current progress of the transformer.
 
-`cancellationToken` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
+`token` — [CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken), the token to monitor for cancellation requests.
 
 ##### Returns
 
@@ -353,7 +361,7 @@ Transforms data asynchronously with both progress reporting and cancellation.
 
 ##### Exceptions
 
-[`ArgumentNullException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception) — thrown when the `progress` parameter is null.
+[`ArgumentNullException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentnullexception) — thrown when the `items` or `progress` parameter is null.
 
 
 ## TransformerBase\<TSource, TDestination\>
