@@ -59,7 +59,7 @@ The compiler verifies that every link is type-compatible. If you wire a `Transfo
 
 ## Building the Transformer
 
-The transformer converts `TSource` to `TDestination`. The recommended way to build one is to inherit from `TransformerBase<TSource, TDestination, TProgress>`, which handles orchestration (progress reporting, cancellation wiring, skip/max item counts, progress timer setup) and leaves you to implement a single `TransformWorkerAsync` method. That is what this guide does.
+The transformer converts `TSource` to `TDestination`. The recommended way to build one is to inherit from `TransformerBase<TSource, TDestination, TProgress>`, which handles orchestration (progress reporting, cancellation wiring, configuration validation, progress timer setup) and leaves you to implement a single `TransformWorkerAsync` method. That is what this guide does.
 
 Inheritance from the base class is **optional**. The same choice exists for extractors and loaders — see [Your First Extractor](../getting-started/your-first-extractor.md#interfaces-vs-the-base-class) and [Your First Loader](../getting-started/your-first-loader.md#interfaces-vs-the-base-class) for the full "Interfaces vs. the Base Class" discussion. You can implement any of the four transformer interfaces (`ITransformAsync`, `ITransformWithCancellationAsync`, `ITransformWithProgressAsync`, `ITransformWithProgressAndCancellationAsync`) directly if you need full control. The four interfaces form the same diamond shape as the extractor and loader interfaces — see [Architecture](../architecture.md#interfaces).
 
